@@ -1,0 +1,24 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  justify-content: center;
+}
+
+
+
+.table-container {
+    border: 2px solid #ccc;
+  width: 80%;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+table {
+  width: 100%;
+}

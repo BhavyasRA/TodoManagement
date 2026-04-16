@@ -1,0 +1,103 @@
+<mat-toolbar color="primary" class="flex justify-between">
+  <span class="text-lg font-semibold">Todos Management</span>
+</mat-toolbar>
+
+<div class="p-6 bg-gray-100 min-h-screen">
+  <div class="bg-white rounded-xl shadow-lg p-6">
+    <div class="flex justify-between">
+      <h2 class="text-xl font-bold mb-4 text-gray-700">
+        Todos Table
+      </h2>
+      <div class="mb-4 flex justify-end">
+        <mat-form-field appearance="outline">
+          <mat-label>Search Todos</mat-label>
+          <input  matInput (keyup)="onSearch($event)" placeholder="Search title, description, user">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table mat-table [dataSource]="dataSource" class="min-w-full">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="table-header">ID</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">{{e.id}}</td>
+        </ng-container>
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Title</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">{{e.title}}</td>
+        </ng-container>
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Description</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">{{e.description}}</td>
+        </ng-container>
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Created By</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">
+            {{e.username || 'N/A'}}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="isActive">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Active</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">
+            <span class="px-2 py-1 rounded text-white" [ngClass]="e.isActive ? 'bg-green-500' : 'bg-red-500'">
+              {{e.isActive ? 'Yes' : 'No'}}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Created</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">
+            {{e.createdAt | date:'mediumDate'}}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="updatedAt">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Updated</th>
+          <td mat-cell *matCellDef="let e" class="table-cell">
+            {{e.updatedAt | date:'mediumDate'}}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Actions</th>
+          <td mat-cell *matCellDef="let e" class="table-cell space-x-2">
+            <button mat-button color="primary" (click)="viewTodo(e)">
+              View
+            </button>
+            <button mat-button color="accent" (click)="editTodo(e)">
+              Edit
+            </button>
+            <button mat-button color="warn" (click)="deleteTodo(e.id)">
+              Delete
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-gray-200"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover:bg-gray-50"></tr>
+      </table>
+    </div>
+   <mat-sidenav #drawer position="end" mode="over">
+    <div class="p-4" *ngIf="selectedTodo">
+      <h2 class="text-lg font-bold mb-4">Todo Details</h2>
+      <p><b>ID:</b> {{selectedTodo.id}}</p>
+      <p><b>Title:</b> {{selectedTodo.title}}</p>
+      <p><b>Description:</b> {{selectedTodo.description}}</p>
+      <p><b>User:</b> {{selectedTodo.username}}</p>
+      <p><b>Active:</b> {{selectedTodo.isActive}}</p>
+      <p><b>Created:</b> {{selectedTodo.createdAt | date}}</p>
+      <p><b>Updated:</b> {{selectedTodo.updatedAt | date}}</p>
+      <button mat-button color="warn" (click)="drawer.close()">
+        Close
+      </button>
+
+    </div>
+
+  </mat-sidenav>
+    <div class="mt-4">
+      <mat-paginator [length]="totalUsers" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+  </div>
+</div>
+
+<mat-toolbar color="primary" class="mt-4 text-center">
+  <span class="mx-auto text-sm">© 2026 Todos App</span>
+</mat-toolbar>

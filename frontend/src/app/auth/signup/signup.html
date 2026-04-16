@@ -1,0 +1,47 @@
+<mat-card class="signup-card">
+  <form [formGroup]="signupForm" (ngSubmit)="signup()">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+ 
+ <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+
+  <mat-card class="btn">
+    <button class="btn1" mat-raised-button color="primary" type="submit">
+      Signup
+    </button>
+
+ 
+
+  <p style="color:green" *ngIf="success">{{ message }}</p>
+  <p style="color:red" *ngIf="error">{{ error }}</p>
+  <mat-card class="log">
+if Old user?
+<a href="/login">Login</a>
+</mat-card>
+</mat-card> 
+ </form>
+</mat-card>
+ 
+
+

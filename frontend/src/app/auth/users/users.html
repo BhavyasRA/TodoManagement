@@ -1,0 +1,115 @@
+<mat-toolbar color="primary" class="flex justify-between">
+  <span class="text-lg font-semibold">Users Management</span>
+</mat-toolbar>
+
+
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <div class="bg-white rounded-xl shadow-lg p-6">
+
+   
+    <h2 class="text-xl font-bold mb-4 text-gray-700">
+      Users Table
+    </h2>
+
+ 
+    <div class="overflow-x-auto">
+
+      <table mat-table [dataSource]="dataSource" class="min-w-full">
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="table-header">ID</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">{{u.user_id}}</td>
+        </ng-container>
+
+       
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Name</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">{{u.name}}</td>
+        </ng-container>
+
+     
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Email</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">{{u.email}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Username</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">{{u.username}}</td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Phone</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">{{u.phone}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="address">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Address</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">
+            {{u.profile?.Address || '-'}}
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="city">
+          <th mat-header-cell *matHeaderCellDef class="table-header">City</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">
+            {{u.profile?.City || '-'}}
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="state">
+          <th mat-header-cell *matHeaderCellDef class="table-header">State</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">
+            {{u.profile?.State || '-'}}
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="isActive">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Active</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">
+            <span class="px-2 py-1 rounded text-white"
+              [ngClass]="u.isActive ? 'bg-green-500' : 'bg-red-500'">
+              {{u.isActive ? 'Yes' : 'No'}}
+            </span>
+          </td>
+        </ng-container>
+
+       
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef class="table-header">Created</th>
+          <td mat-cell *matCellDef="let u" class="table-cell">
+            {{u.createdAt | date:'mediumDate'}}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-gray-200"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            class="hover:bg-gray-50"></tr>
+
+      </table>
+
+    </div>
+
+    
+    <div class="mt-4">
+      <mat-paginator
+        [length]="totalUsers"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+
+  </div>
+
+</div>
+
+
+<mat-toolbar color="primary" class="mt-4 text-center">
+  <span class="mx-auto text-sm">© 2026 Users App</span>
+</mat-toolbar>

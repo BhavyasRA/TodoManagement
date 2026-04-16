@@ -1,0 +1,12 @@
+export declare class CreateProfileDto {
+    username: string;
+    Address: string;
+    City: string;
+    State: string;
+    Country: string;
+    user_id: number;
+}
+declare const UpdateProfileDto_base: import("@nestjs/mapped-types").MappedType<Partial<CreateProfileDto>>;
+export declare class UpdateProfileDto extends UpdateProfileDto_base {
+}
+export {};

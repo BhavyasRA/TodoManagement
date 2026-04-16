@@ -1,0 +1,49 @@
+<mat-sidenav-container class="h-screen">
+
+  <mat-sidenav
+    #drawer
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="!(isHandset$ | async)"
+    class="w-64 bg-white shadow-md">
+
+    <div class="p-4 border-b">
+      <h2 class="text-xl font-bold">ToDo Management</h2>
+    </div>
+
+    <nav class="flex flex-col p-2 gap-1">
+
+      <a routerLink="/users"
+         class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition">
+        <mat-icon>contacts</mat-icon>
+        <span>Users</span>
+      </a>
+
+      <a routerLink="/todos"
+         class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition">
+        <mat-icon>list_alt</mat-icon>
+        <span>Todos</span>
+      </a>
+
+    </nav>
+  </mat-sidenav>
+  <mat-sidenav-content class="flex flex-col">
+    <mat-toolbar color="primary" class="flex items-center sticky top-0 z-10">
+
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="ml-4 font-semibold text-lg">Dashboard</span>
+
+      <span class="flex-1"></span>
+
+      <span class="text-sm opacity-80">ToDo Management</span>
+
+    </mat-toolbar>
+    <div class="p-6 bg-gray-50 min-h-screen">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

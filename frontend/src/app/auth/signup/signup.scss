@@ -1,0 +1,35 @@
+.signup-card {
+    max-width: 400px;
+    margin: auto;
+    margin-top: 50px;
+    display:flex;
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn{
+    display:flex;
+    justify-content: center;
+
+  }
+  .log{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn1{
+    margin-top: 10px;   
+    margin-bottom: 10px;
+        width: 50%;
+        border-left: 5px;
+        border-radius: 5px;
+       background-color: aqua;
+        border: none;
+        color: white;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+  }
+  
+ 

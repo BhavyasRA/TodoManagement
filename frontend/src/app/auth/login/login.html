@@ -1,0 +1,30 @@
+<mat-card style="max-width:400px;margin:auto;margin-top:50px;">
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>identifier</mat-label>
+    <input matInput formControlName="identifier">
+  </mat-form-field>
+
+  <br><br>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" formControlName="password">
+  </mat-form-field>
+
+  <br><br>
+
+  <button mat-raised-button color="primary" type="submit">
+    Login
+  </button>
+
+</form>
+
+<p style="color: green;">{{message}}</p>
+<p style="color: red;">{{error}}</p>
+
+New user?
+<a href="/signup">Sign up</a>
+
+</mat-card>
